@@ -7,11 +7,14 @@ import java.util.Scanner;
 
 public class QuizGame {
 
+    static final int QUESTIONS_PER_GAME = 5;
+
     private final List<Question> questions;
 
     public QuizGame() {
-        this(defaultQuestions());
-        Collections.shuffle(questions);
+        List<Question> pool = new ArrayList<>(defaultQuestions());
+        Collections.shuffle(pool);
+        this.questions = new ArrayList<>(pool.subList(0, QUESTIONS_PER_GAME));
     }
 
     public QuizGame(List<Question> questions) {
@@ -52,7 +55,17 @@ public class QuizGame {
                         new String[]{"Continuous Integration", "Code Inspection",
                                 "Central Interface", "Commit Index"}, 1),
                 new Question("Wie viele Kontinente gibt es?",
-                        new String[]{"5", "6", "7", "8"}, 3)
+                        new String[]{"5", "6", "7", "8"}, 3),
+                new Question("Was ist der höchste Berg der Welt?",
+                        new String[]{"K2", "Mount Everest", "Zugspitze", "Mont Blanc"}, 2),
+                new Question("Welches Zeichen beendet in Java eine Anweisung?",
+                        new String[]{":", ".", ";", ","}, 3),
+                new Question("Was ist H2O?",
+                        new String[]{"Salz", "Sauerstoff", "Wasserstoff", "Wasser"}, 4),
+                new Question("Wie viele Minuten hat eine Stunde?",
+                        new String[]{"60", "100", "30", "90"}, 1),
+                new Question("Welcher Befehl lädt Änderungen zu GitHub hoch?",
+                        new String[]{"git pull", "git push", "git init", "git clone"}, 2)
         );
     }
 

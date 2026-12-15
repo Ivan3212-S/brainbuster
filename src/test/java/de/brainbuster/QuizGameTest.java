@@ -47,17 +47,23 @@ class QuizGameTest {
     }
 
     @Test
-    void defaultGameAsksAllQuestions() {
-        int count = QuizGame.defaultQuestions().size();
+    void defaultGameAsksFiveDifferentQuestionsFromPool() {
+        int count = QuizGame.QUESTIONS_PER_GAME;
         System.setIn(new ByteArrayInputStream("1\n".repeat(count).getBytes(StandardCharsets.UTF_8)));
 
         new QuizGame().start();
 
         String printed = printed();
         assertTrue(printed.contains("Frage " + count + " von " + count));
-        for (Question question : QuizGame.defaultQuestions()) {
-            assertTrue(printed.contains(question.getQuestion()));
-        }
+        long asked = QuizGame.defaultQuestions().stream()
+                .filter(question -> printed.contains(question.getQuestion()))
+                .count();
+        assertEquals(count, asked);
+    }
+
+    @Test
+    void poolHasMoreQuestionsThanOneGame() {
+        assertTrue(QuizGame.defaultQuestions().size() > QuizGame.QUESTIONS_PER_GAME);
     }
 
     @Test
