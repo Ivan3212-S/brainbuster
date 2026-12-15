@@ -1,28 +1,59 @@
 package de.brainbuster;
 
 import java.util.ArrayList;
+import java.util.Collections;
 import java.util.List;
 import java.util.Scanner;
 
 public class QuizGame {
 
-    private final List<Question> questions = new ArrayList<>();
+    private final List<Question> questions;
 
     public QuizGame() {
+        this(defaultQuestions());
+        Collections.shuffle(questions);
+    }
 
-        questions.add(new Question(
-                "Was ist die Hauptstadt von Deutschland?",
-                new String[]{"Berlin", "Hamburg", "Köln", "München"},
-                1));
+    public QuizGame(List<Question> questions) {
+        this.questions = new ArrayList<>(questions);
+    }
 
-        questions.add(new Question(
-                "Wofür steht CPU?",
-                new String[]{
-                        "Central Processing Unit",
-                        "Computer Program Unit",
-                        "Control Processing Unit",
-                        "Central Program Utility"},
-                1));
+    static List<Question> defaultQuestions() {
+        return List.of(
+                new Question("Was ist die Hauptstadt von Deutschland?",
+                        new String[]{"Berlin", "Hamburg", "Köln", "München"}, 1),
+                new Question("Wofür steht CPU?",
+                        new String[]{"Central Processing Unit", "Computer Program Unit",
+                                "Control Processing Unit", "Central Program Utility"}, 1),
+                new Question("Wie viele Bits hat ein Byte?",
+                        new String[]{"4", "16", "8", "32"}, 3),
+                new Question("Welcher Planet ist der Sonne am nächsten?",
+                        new String[]{"Venus", "Merkur", "Mars", "Erde"}, 2),
+                new Question("Was ist 7 * 8?",
+                        new String[]{"54", "64", "48", "56"}, 4),
+                new Question("Welche Sprache läuft in der JVM?",
+                        new String[]{"Java", "C", "Assembler", "HTML"}, 1),
+                new Question("Wofür steht RAM?",
+                        new String[]{"Read Access Memory", "Random Access Memory",
+                                "Rapid Action Memory", "Run All Memory"}, 2),
+                new Question("Wie viele Bundesländer hat Deutschland?",
+                        new String[]{"12", "14", "16", "18"}, 3),
+                new Question("Welches Tool wird hier zum Bauen genutzt?",
+                        new String[]{"Gradle", "npm", "Make", "Maven"}, 4),
+                new Question("Was ist die Binärzahl 1010 im Dezimalsystem?",
+                        new String[]{"10", "8", "12", "5"}, 1),
+                new Question("Welches Protokoll nutzt Port 443?",
+                        new String[]{"FTP", "HTTP", "HTTPS", "SSH"}, 3),
+                new Question("Wer hat die Relativitätstheorie entwickelt?",
+                        new String[]{"Newton", "Einstein", "Tesla", "Curie"}, 2),
+                new Question("Welcher Fluss fließt durch Köln?",
+                        new String[]{"Elbe", "Donau", "Main", "Rhein"}, 4),
+                new Question("Was bedeutet \"CI\" bei einer Pipeline?",
+                        new String[]{"Continuous Integration", "Code Inspection",
+                                "Central Interface", "Commit Index"}, 1),
+                new Question("Wie viele Kontinente gibt es?",
+                        new String[]{"5", "6", "7", "8"}, 3)
+        );
     }
 
     public int start() {

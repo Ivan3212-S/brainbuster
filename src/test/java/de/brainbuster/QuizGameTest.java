@@ -34,7 +34,7 @@ class QuizGameTest {
 
     private int playWithInput(String input) {
         System.setIn(new ByteArrayInputStream(input.getBytes(StandardCharsets.UTF_8)));
-        return new QuizGame().start();
+        return new QuizGame(QuizGame.defaultQuestions().subList(0, 2)).start();
     }
 
     private String printed() {
@@ -44,6 +44,20 @@ class QuizGameTest {
     @Test
     void gameCanBeCreated() {
         assertNotNull(new QuizGame());
+    }
+
+    @Test
+    void defaultGameAsksAllQuestions() {
+        int count = QuizGame.defaultQuestions().size();
+        System.setIn(new ByteArrayInputStream("1\n".repeat(count).getBytes(StandardCharsets.UTF_8)));
+
+        new QuizGame().start();
+
+        String printed = printed();
+        assertTrue(printed.contains("Frage " + count + " von " + count));
+        for (Question question : QuizGame.defaultQuestions()) {
+            assertTrue(printed.contains(question.getQuestion()));
+        }
     }
 
     @Test
